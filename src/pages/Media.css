@@ -1,0 +1,65 @@
+/* Media Grid (For Reels) */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 1rem 0;
+}
+
+/* Horizontal Slider (For YouTube Songs) */
+.horizontal-slider-container {
+  width: 100%;
+  overflow-x: auto;
+  padding: 1rem 0 2rem 0;
+  /* Hide scrollbar for cleaner look, but keep scrolling active */
+  -ms-overflow-style: none;  
+  scrollbar-width: none;  
+}
+
+.horizontal-slider-container::-webkit-scrollbar { 
+  display: none; 
+}
+
+.horizontal-slider {
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+  padding: 0 1rem;
+}
+
+.slider-item {
+  width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.track-title {
+  color: var(--text-white);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.glow-wrapper {
+  width: 100%;
+  border-radius: 12px;
+  transition: box-shadow 0.3s ease;
+}
+
+.glow-wrapper:hover {
+  box-shadow: 0 0 20px rgba(229, 57, 53, 0.4);
+}
+
+@media (max-width: 600px) {
+  .media-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  
+  .slider-item {
+    width: 280px;
+  }
+}
