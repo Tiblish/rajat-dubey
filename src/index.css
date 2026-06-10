@@ -1,19 +1,19 @@
 :root {
   --primary-red: #E53935;
-  --bg-black: #121212;
-  --bg-grey: #1E1E1E;
+  --bg-black: #04030A;
+  --bg-grey: #12071A;
   --text-white: #FFFFFF;
   --text-grey: #B0B0B0;
   --hover-red: #FF4D4D;
   
-  --marquee-bg: #240019;
-  --marquee-border: #5A1035;
+  --marquee-bg: #12071A;
+  --marquee-border: #3A0A2A;
   --marquee-text: #F28AB2;
   --marquee-highlight: #FFB199;
   
-  --nav-bg: #050510;
-  --main-bg-start: #02030D;
-  --main-bg-end: #240019; /* Or #3A0A2A for deeper red/purple */
+  --nav-bg: #090611;
+  --main-bg-start: #04030A;
+  --main-bg-end: #090611;
 
   font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -22,11 +22,6 @@
   color-scheme: dark;
   color: var(--text-white);
   background-color: var(--main-bg-start);
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
@@ -40,10 +35,20 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  /* Premium Dark Gradient */
   background: linear-gradient(135deg, var(--main-bg-start) 0%, var(--main-bg-end) 100%);
   background-attachment: fixed;
   color: var(--text-white);
+  position: relative;
+}
+
+/* Subtle Noise Texture */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
 }
 
 a {
@@ -52,9 +57,7 @@ a {
   text-decoration: inherit;
   transition: color 0.3s ease;
 }
-a:hover {
-  color: var(--hover-red);
-}
+a:hover { color: var(--hover-red); }
 
 h1, h2, h3, h4, h5, h6 {
   line-height: 1.2;
@@ -71,16 +74,7 @@ button {
   background-color: var(--primary-red);
   color: var(--text-white);
   cursor: pointer;
-  transition: background-color 0.25s, transform 0.2s ease, box-shadow 0.2s ease;
-}
-button:hover {
-  background-color: var(--hover-red);
-  transform: scale(1.03);
-  box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  transition: all 0.3s ease;
 }
 
 /* Form Styles */
@@ -88,8 +82,8 @@ input, textarea, select {
   width: 100%;
   padding: 0.8rem;
   border-radius: 6px;
-  border: 1px solid var(--bg-grey);
-  background-color: rgba(18, 18, 18, 0.6);
+  border: 1px solid rgba(255,255,255,0.1);
+  background-color: rgba(4, 3, 10, 0.6);
   color: var(--text-white);
   font-family: inherit;
   margin-bottom: 1rem;
@@ -101,7 +95,6 @@ input:focus, textarea:focus, select:focus {
   box-shadow: 0 0 8px rgba(229, 57, 53, 0.3);
 }
 
-/* App layout */
 #root {
   width: 100%;
   display: flex;
@@ -109,10 +102,7 @@ input:focus, textarea:focus, select:focus {
   min-height: 100vh;
 }
 
-main {
-  flex: 1;
-  width: 100%;
-}
+main { flex: 1; width: 100%; }
 
 .container {
   max-width: 1200px;
@@ -122,45 +112,29 @@ main {
 
 /* Glassmorphism utility */
 .glass-card {
-  background: rgba(30, 30, 30, 0.4);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(18, 7, 26, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 /* Animations & Effects */
-.fade-in {
-  animation: fadeIn 0.5s ease-in;
-}
-
+.fade-in { animation: fadeIn 0.5s ease-in; }
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.glow-red {
-  box-shadow: 0 0 15px rgba(229, 57, 53, 0.3);
-  transition: box-shadow 0.3s ease;
-}
-.glow-red:hover {
-  box-shadow: 0 0 25px rgba(229, 57, 53, 0.6);
-}
-
-.hover-float {
-  transition: transform 0.3s ease;
-}
-.hover-float:hover {
-  transform: translateY(-5px);
-}
+.hover-float { transition: transform 0.3s ease; }
+.hover-float:hover { transform: translateY(-3px); }
 
 /* Dividers */
 .section-divider {
   height: 1px;
   width: 80%;
   margin: 0 auto;
-  background: linear-gradient(90deg, transparent, rgba(229, 57, 53, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(229, 57, 53, 0.3), transparent);
 }
 
 /* Utilities */
@@ -174,65 +148,51 @@ main {
 .pb-4 { padding-bottom: 2rem; }
 .text-grey { color: var(--text-grey); }
 
-/* Global Floating WhatsApp */
-.floating-whatsapp {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background-color: #25D366;
-  color: white;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
-  z-index: 1000;
-  transition: transform 0.3s ease;
-}
-.floating-whatsapp:hover {
-  transform: scale(1.1);
-  color: white;
-}
-.floating-whatsapp svg {
-  width: 35px;
-  height: 35px;
-}
-
-/* Global Mobile Sticky CTA */
-.mobile-sticky-cta {
+/* Unified Mobile Sticky CTA */
+.mobile-sticky-bar {
   display: none;
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  background: rgba(5, 5, 16, 0.95);
-  backdrop-filter: blur(10px);
-  padding: 15px;
-  z-index: 999;
-  border-top: 1px solid rgba(229, 57, 53, 0.3);
+  height: 68px;
+  background: rgba(4, 3, 10, 0.85);
+  backdrop-filter: blur(15px);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  z-index: 1000;
+  padding: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.mobile-cta-btn {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.btn-whatsapp-slim {
+  background: rgba(37, 211, 102, 0.1);
+  color: #25D366;
+  border: 1px solid rgba(37, 211, 102, 0.3);
+}
+
+.btn-book-slim {
+  background: var(--primary-red);
+  color: white;
+  box-shadow: 0 4px 15px rgba(229, 57, 53, 0.3);
 }
 
 @media (max-width: 768px) {
-  .mobile-sticky-cta {
-    display: flex;
-    justify-content: center;
-  }
-  
-  /* Adjust WhatsApp position so it doesn't overlap sticky CTA */
-  .floating-whatsapp {
-    bottom: 90px; 
-    width: 50px;
-    height: 50px;
-  }
-  .floating-whatsapp svg {
-    width: 28px;
-    height: 28px;
-  }
-  
-  /* Adjust main content padding to account for sticky cta */
-  body {
-    padding-bottom: 80px; 
-  }
+  .mobile-sticky-bar { display: flex; }
+  body { padding-bottom: 68px; }
 }

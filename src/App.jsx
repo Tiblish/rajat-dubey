@@ -32,14 +32,12 @@ function App() {
         <p>&copy; {new Date().getFullYear()} Rajat Dubey Official. All Rights Reserved.</p>
       </footer>
 
-      {/* Global Floating WhatsApp */}
-      <a href="https://wa.me/917903817049" target="_blank" rel="noopener noreferrer" className="floating-whatsapp">
-        <FaWhatsapp />
-      </a>
-
-      {/* Global Mobile Sticky CTA */}
-      <div className="mobile-sticky-cta">
-        <Link to="/contact" className="btn-primary" style={{ width: '100%', textAlign: 'center' }}>
+      {/* Unified Mobile Sticky Bar */}
+      <div className="mobile-sticky-bar">
+        <a href="https://wa.me/917903817049" target="_blank" rel="noopener noreferrer" className="mobile-cta-btn btn-whatsapp-slim">
+          <FaWhatsapp size={20}/> WHATSAPP
+        </a>
+        <Link to="/contact" className="mobile-cta-btn btn-book-slim">
           BOOK NOW
         </Link>
       </div>

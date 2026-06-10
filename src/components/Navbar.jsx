@@ -16,7 +16,7 @@ const Navbar = () => {
         </Link>
 
         <div className="menu-icon" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
+          {isOpen ? <X size={32} strokeWidth={1.5} /> : <Menu size={32} strokeWidth={1.5} />}
         </div>
 
         <ul className={isOpen ? "nav-menu active" : "nav-menu"}>

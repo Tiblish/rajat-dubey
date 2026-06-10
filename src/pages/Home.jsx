@@ -2,7 +2,7 @@ import React from 'react';
 import Marquee from '../components/Marquee';
 import MediaCard from '../components/MediaCard';
 import { Link } from 'react-router-dom';
-import { Play, CheckCircle, Zap, DollarSign, Users, Mic, MapPin, Calendar } from 'lucide-react';
+import { Play, CheckCircle, Zap, DollarSign, Mic, MapPin, Calendar, ArrowDown } from 'lucide-react';
 import './Home.css';
 
 const Home = () => {
@@ -12,20 +12,32 @@ const Home = () => {
       
       {/* Hero Section */}
       <section className="hero-section">
-        <div className="hero-overlay"></div>
+        {/* Background Silhouette & Glows */}
+        <div className="hero-silhouette"></div>
+        <div className="hero-radial-glow"></div>
+        
         <div className="container hero-content-wrapper">
           <div className="hero-side-video desktop-only">
             <MediaCard url="https://youtube.com/shorts/SYW3nMW0x7M?si=GbB9wJhQR0j22zbL" platform="youtube" />
           </div>
 
           <div className="hero-content">
-            <h1>Rajat Dubey</h1>
-            <p className="hero-subtitle">The Voice of Hindi & Haryanvi</p>
+            <h1 className="cinematic-title">Rajat Dubey</h1>
+            <p className="hero-subtitle">Bringing live bollywood energy to weddings & events</p>
+            
             <div className="hero-buttons">
-              <Link to="/contact" className="btn-primary glow-red">Book Now</Link>
-              <Link to="/media" className="btn-secondary hover-float">
+              <Link to="/contact" className="btn-primary pulse-btn">Book Now</Link>
+              <Link to="/media" className="btn-glass hover-float">
                 <Play size={18} /> Watch Videos
               </Link>
+            </div>
+            
+            <div className="hero-tiny-stats">
+              150+ Shows <span className="stat-dot">•</span> 25K Audience <span className="stat-dot">•</span> Live Performer
+            </div>
+            
+            <div className="scroll-indicator fade-in">
+              <ArrowDown size={16} /> Explore Artist
             </div>
           </div>
 
@@ -76,7 +88,7 @@ const Home = () => {
           <MediaCard url="https://youtu.be/jd-Z-Mom-kc?si=mjwiWjnwHOm-EN5z" platform="youtube" />
         </div>
         <div className="text-center mt-4">
-          <Link to="/media" className="btn-secondary outline hover-float">View All Media</Link>
+          <Link to="/media" className="btn-glass hover-float" style={{display: 'inline-flex'}}>View All Media</Link>
         </div>
       </section>
 
@@ -87,17 +99,17 @@ const Home = () => {
         <h2 className="section-title text-center">Why Book Rajat?</h2>
         <div className="title-underline"></div>
         <div className="why-grid">
-          <div className="why-card">
+          <div className="why-card glass-card hover-float">
             <CheckCircle size={40} className="why-icon" />
             <h4>Verified Artist</h4>
             <p>Direct booking without hidden middlemen.</p>
           </div>
-          <div className="why-card">
+          <div className="why-card glass-card hover-float">
             <Zap size={40} className="why-icon" />
             <h4>High Energy</h4>
             <p>Guaranteed to keep the crowd on their feet.</p>
           </div>
-          <div className="why-card">
+          <div className="why-card glass-card hover-float">
             <DollarSign size={40} className="why-icon" />
             <h4>Best Price</h4>
             <p>Transparent pricing tailored to your event.</p>

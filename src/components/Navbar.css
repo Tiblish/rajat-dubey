@@ -93,6 +93,12 @@
   display: none;
   color: white;
   cursor: pointer;
+  transition: text-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.menu-icon:active {
+  text-shadow: 0 0 15px var(--marquee-text); /* Pink glow */
+  transform: scale(0.95);
 }
 
 @media screen and (max-width: 960px) {
